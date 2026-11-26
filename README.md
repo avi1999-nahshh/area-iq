@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AreaIQ — Neighbourhood Intelligence for Bangalore
+
+AreaIQ helps you pick the right neighbourhood in Bangalore. Enter a pincode and get a scored report card across 6 dimensions — Air Quality, Essentials, Lifestyle, Connectivity, Population Density, and Affordability — covering 129 Bangalore pincodes.
+
+## Features
+
+**Insights** — A flippable scorecard per pincode with ranks, percentiles, and a shareable card so you can send your area's score to anyone.
+
+**Compare** — Head-to-head comparison between two pincodes. Includes a verdict engine that generates a winner with dimension-by-dimension breakdown and shareable "end the argument" copy.
+
+**Reach** — Pin your office address (or choose a preset like Manyata Tech Park), set a commute time limit, weight the dimensions you care about, and get a ranked list of Bangalore neighbourhoods that fit your window. Commute data is cached per ~110m grid bucket for fast re-ranking as you tweak weights.
+
+## Data Sources
+
+- **Air Quality** — Sentinel-5P satellite NO2 data calibrated against ground monitoring stations
+- **Essentials & Lifestyle** — Hospital, school, bank, café, restaurant, and park density per pincode
+- **Connectivity** — Metro access, bus routes, and commute time estimates
+- **Affordability** — 2BHK rental prices per pincode
+- **Population Density** — Census data
+
+See [/methodology](/methodology) on the live site for full scoring details.
+
+## Tech Stack
+
+- **Next.js 16** (App Router) + React 19, TypeScript
+- **Tailwind CSS v4**
+- **Convex** — backend database and serverless functions
+- **Leaflet** — maps
+- **Vercel** — deployment and analytics
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You'll need a Convex project set up and the environment variables configured — see `.env.example` if present, or the Convex dashboard for the required keys.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Background
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built at the GrowthX AI Weekender sprint.
