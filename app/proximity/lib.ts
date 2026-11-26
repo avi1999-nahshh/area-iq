@@ -153,7 +153,7 @@ export function weightedScore(p: IQv2, priorities: Set<DimKey>): number {
   let num = 0;
   let den = 0;
   for (const [key, baseW] of Object.entries(PRAGMATIST_BASELINE)) {
-    const w = priorities.has(key as DimKey) ? baseW * 2 : baseW;
+    const w = priorities.has(key as DimKey) ? baseW * 3 : baseW;
     num += w * (p.scores[key as keyof IQv2["scores"]] as number);
     den += w;
   }
